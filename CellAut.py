@@ -23,52 +23,12 @@ def setrules(tempRuleNum: int):
         RuleSet = RuleSet[::-1]
         return(RuleSet)
 
-def evolve(gen: int):
-    
-    # match statements dont work with numpy arrays
-
-    # for j in range(1, width):
-    #     print(j)
-    #     match simSpace[gen, j-1:j+2]:
-    #         case [False, False, False]:
-    #             simSpace[gen+1, j] = rules[7]
-    #         case [False, False,  True]:
-    #             simSpace[gen+1, j] = rules[6]
-    #         case [False,  True, False]:
-    #             simSpace[gen+1, j] = rules[5]
-    #         case [False,  True,  True]:
-    #             simSpace[gen+1, j] = rules[4]
-    #         case [ True, False, False]:
-    #             simSpace[gen+1, j] = rules[3]
-    #         case [ True, False,  True]:
-    #             simSpace[gen+1, j] = rules[2]
-    #         case [ True,  True, False]:
-    #             simSpace[gen+1, j] = rules[1]
-    #         case [ True,  True,  True]:
-    #             simSpace[gen+1, j] = rules[0]
+def evolve(gen: int): # function to evolve the simulation to the next step (denoted by 'gen')
 
     tempCell = np.zeros(3, dtype=bool)
 
     for j in range(1,width-1):
         tempCell = simSpace[gen, j-1:j+2]
-
-        ###   Cant compare arrays of booleans
-        # if tempCell == [False, False, False]:
-        #     simSpace[gen+1, j] = rules[7]
-        # elif tempCell == [False, False,  True]:
-        #     simSpace[gen+1, j] = rules[6]
-        # elif tempCell == [False,  True, False]:
-        #     simSpace[gen+1, j] = rules[5]
-        # elif tempCell == [False,  True,  True]:
-        #     simSpace[gen+1, j] = rules[4]
-        # elif tempCell == [ True, False, False]:
-        #     simSpace[gen+1, j] = rules[3]
-        # elif tempCell == [ True, False,  True]:
-        #     simSpace[gen+1, j] = rules[2]
-        # elif tempCell == [ True,  True, False]:
-        #     simSpace[gen+1, j] = rules[1]
-        # elif tempCell == [ True,  True,  True]:
-        #     simSpace[gen+1, j] = rules[0]
 
         if tempCell[0] == False and tempCell[1] == False and tempCell[2] == False:
             simSpace[gen+1, j] = rules[7]
@@ -89,19 +49,9 @@ def evolve(gen: int):
 
     return
 
-# testArray = np.array([[1, 2, 3],[4, 5, 6]])
-# print(testArray)
-# print(testArray.shape)
-# print(simSpace)
-#print(setrules(5))
-
 rules = setrules(ruleNum)
-print(rules)
+#print(rules)
 for i in range(0,length-1):
     evolve(i)
 
 print(simSpace)
-
-print(simSpace[0,3-1:3+2])
-
-### case statements dont work on numpy arrays
